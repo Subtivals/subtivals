@@ -193,9 +193,19 @@ jobs:
 
       - run: mv "build/${{ env.APP_LABEL }}.dmg" "${{ env.APP_LABEL }}-${{ env.PACKAGE_VERSION }}${{ matrix.demo && '-demo-macos' || '' }}.dmg"
 
-      - name: Zip builds
+      - name: Set up Python for encrypted installer archive
         if: matrix.demo == false
-        run: zip -r -P "${{ secrets.ZIP_PASSWORD }}" "${{ env.APP_NAME }}-${{ env.PACKAGE_VERSION }}.zip" "${{ env.APP_LABEL }}-${{ env.PACKAGE_VERSION }}${{ matrix.demo && '-demo-macos' || '' }}.dmg"
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+
+      - name: Encrypt installer for artifact transfer
+        if: matrix.demo == false
+        env:
+          ZIP_PASSWORD: ${{ secrets.ZIP_PASSWORD }}
+        run: |
+          python -m pip install pyzipper
+          python .github/workflows/installer_archive.py protect "${{ env.APP_LABEL }}-${{ env.PACKAGE_VERSION }}.dmg" installer-protected.zip
 
       - name: Upload artifacts (demo)
         if: matrix.demo == true
@@ -210,7 +220,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ${{ env.APP_NAME }}-artifacts-mac
-          path: "*.zip"
+          path: installer-protected.zip
           if-no-files-found: error
 
   build-mac-intel:
@@ -252,9 +262,19 @@ jobs:
 
       - run: mv "build/${{ env.APP_LABEL }}.dmg" "${{ env.APP_LABEL }}-${{ env.PACKAGE_VERSION }}${{ matrix.demo && '-demo-macos' || '' }}-intel.dmg"
 
-      - name: Zip builds
+      - name: Set up Python for encrypted installer archive
         if: matrix.demo == false
-        run: zip -r -P "${{ secrets.ZIP_PASSWORD }}" "${{ env.APP_NAME }}-${{ env.PACKAGE_VERSION }}.zip" "${{ env.APP_LABEL }}-${{ env.PACKAGE_VERSION }}${{ matrix.demo && '-demo-macos' || '' }}-intel.dmg"
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+
+      - name: Encrypt installer for artifact transfer
+        if: matrix.demo == false
+        env:
+          ZIP_PASSWORD: ${{ secrets.ZIP_PASSWORD }}
+        run: |
+          python -m pip install pyzipper
+          python .github/workflows/installer_archive.py protect "${{ env.APP_LABEL }}-${{ env.PACKAGE_VERSION }}-intel.dmg" installer-protected.zip
 
       - name: Upload artifacts (demo)
         if: matrix.demo == true
@@ -269,7 +289,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ${{ env.APP_NAME }}-artifacts-mac-intel
-          path: "*.zip"
+          path: installer-protected.zip
           if-no-files-found: error
 
   build-windows:
@@ -387,11 +407,20 @@ jobs:
         run: |
           MOVE "${{ env.APP_NAME }}-${{ env.PACKAGE_VERSION }}.exe" "${{ env.APP_NAME }}-${{ env.PACKAGE_VERSION }}-demo.exe"
 
-      - name: Zip builds
+      - name: Set up Python for encrypted installer archive
         if: matrix.demo == false
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+
+      - name: Encrypt installer for artifact transfer
+        if: matrix.demo == false
+        shell: pwsh
+        env:
+          ZIP_PASSWORD: ${{ secrets.ZIP_PASSWORD }}
         run: |
-          MOVE "${{ env.APP_NAME }}-${{ env.PACKAGE_VERSION }}.exe" "${{ env.APP_NAME }}-${{ env.PACKAGE_VERSION }}.exe"
-          7z a -p"${{ secrets.ZIP_PASSWORD }}" -tzip "${{ env.APP_NAME }}-${{ env.PACKAGE_VERSION }}.zip" "${{ env.APP_NAME }}-${{ env.PACKAGE_VERSION }}.exe"
+          python -m pip install pyzipper
+          python .github/workflows/installer_archive.py protect "${{ env.APP_NAME }}-${{ env.PACKAGE_VERSION }}.exe" installer-protected.zip
 
       - name: Upload artifacts (demo)
         if: matrix.demo == true
@@ -406,14 +435,93 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ${{ env.APP_NAME }}-artifacts-win
-          path: "*.zip"
+          path: installer-protected.zip
+          if-no-files-found: error
+
+  package-installers:
+    needs:
+    - build-mac
+    - build-mac-intel
+    - build-windows
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    environment: build
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Get latest tag version
+        run: echo "PACKAGE_VERSION=$(git describe --tags --abbrev=0 || echo 0.0.0)" >> "$GITHUB_ENV"
+
+      - name: Download macOS installer
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ env.APP_NAME }}-artifacts-mac
+          path: mac
+
+      - name: Download macOS Intel installer
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ env.APP_NAME }}-artifacts-mac-intel
+          path: mac-intel
+
+      - name: Download Windows installer
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ env.APP_NAME }}-artifacts-win
+          path: win
+
+      - name: Download macOS demo installer
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ env.APP_NAME }}-artifacts-mac-demo
+          path: mac-demo
+
+      - name: Download macOS Intel demo installer
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ env.APP_NAME }}-artifacts-mac-intel-demo
+          path: mac-intel-demo
+
+      - name: Download Windows demo installer
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ env.APP_NAME }}-artifacts-win-demo
+          path: win-demo
+
+      - name: Set up Python for installer archives
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+
+      - name: Create installer archives
+        env:
+          ZIP_PASSWORD: ${{ secrets.ZIP_PASSWORD }}
+        run: |
+          test -n "$ZIP_PASSWORD"
+          python -m pip install pyzipper
+          python .github/workflows/installer_archive.py extract mac/installer-protected.zip mac
+          python .github/workflows/installer_archive.py extract mac-intel/installer-protected.zip mac-intel
+          python .github/workflows/installer_archive.py extract win/installer-protected.zip win
+          python .github/workflows/installer_archive.py archive --encrypted "${APP_NAME}-${PACKAGE_VERSION}.zip" docs/INSTALL.pdf mac/*.dmg mac-intel/*.dmg win/*.exe
+          python .github/workflows/installer_archive.py archive "${APP_NAME}-${PACKAGE_VERSION}-demo.zip" docs/INSTALL.pdf mac-demo/*.dmg mac-intel-demo/*.dmg win-demo/*.exe
+
+      - name: Upload installer archives
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.APP_NAME }}-installer-archive
+          path: ${{ env.APP_NAME }}-*.zip
           if-no-files-found: error
 
   release:
     needs:
     - build-linux
     - build-mac
+    - build-mac-intel
     - build-windows
+    - package-installers
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
 
@@ -432,6 +540,7 @@ jobs:
           files: |
             artifacts/**/*-demo*
             artifacts/**/*.AppImage
+            artifacts/**/subtivals-*-demo.zip
           tag_name: "${{ github.ref_name }}"
           name: "Release ${{ github.ref_name }}"
           body: "Automated release for version ${{ github.ref_name }}"
