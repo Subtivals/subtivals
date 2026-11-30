@@ -157,9 +157,6 @@ jobs:
   build-mac:
     runs-on: macos-15
     environment: build
-    strategy:
-      matrix:
-        demo: [false, true]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -168,12 +165,6 @@ jobs:
 
       - name: Get latest tag version
         run: echo "PACKAGE_VERSION=$(git describe --tags --abbrev=0 || echo 0.0.0)" >> "$GITHUB_ENV"
-
-      - name: Apply patch
-        if: matrix.demo == true
-        run: |
-          git show --format= --binary origin/demo > demo.patch
-          git apply --3way demo.patch
 
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
@@ -189,46 +180,58 @@ jobs:
       - name: Deploy
         run: |
           mv "build/${{ env.APP_NAME }}.app" "build/${{ env.APP_LABEL }}.app"
-          macdeployqt "build/${{ env.APP_LABEL }}.app" -dmg -verbose=2
-
-      - run: mv "build/${{ env.APP_LABEL }}.dmg" "${{ env.APP_LABEL }}-${{ env.PACKAGE_VERSION }}${{ matrix.demo && '-demo-macos' || '' }}.dmg"
+          cd build
+          macdeployqt "${{ env.APP_LABEL }}.app" -dmg -verbose=2
+          dmg=$(find . -maxdepth 1 -type f -name '*.dmg' -print -quit)
+          test -n "$dmg"
+          mv "$dmg" "../${{ env.APP_LABEL }}-${{ env.PACKAGE_VERSION }}.dmg"
 
       - name: Set up Python for encrypted installer archive
-        if: matrix.demo == false
         uses: actions/setup-python@v6
         with:
           python-version: '3.x'
 
       - name: Encrypt installer for artifact transfer
-        if: matrix.demo == false
         env:
           ZIP_PASSWORD: ${{ secrets.ZIP_PASSWORD }}
         run: |
           python -m pip install pyzipper
           python .github/workflows/installer_archive.py protect "${{ env.APP_LABEL }}-${{ env.PACKAGE_VERSION }}.dmg" installer-protected.zip
 
-      - name: Upload artifacts (demo)
-        if: matrix.demo == true
-        uses: actions/upload-artifact@v7
-        with:
-          name: ${{ env.APP_NAME }}-artifacts-mac-demo
-          path: "*.dmg"
-          if-no-files-found: error
-
-      - name: Upload artifacts
-        if: matrix.demo == false
+      - name: Upload regular installer artifact
         uses: actions/upload-artifact@v7
         with:
           name: ${{ env.APP_NAME }}-artifacts-mac
           path: installer-protected.zip
           if-no-files-found: error
 
+      - name: Apply demo patch
+        run: |
+          git show --format= --binary origin/demo > demo.patch
+          git apply --3way demo.patch
+
+      - name: Build demo incrementally
+        run: cmake --build build --parallel
+
+      - name: Deploy demo
+        run: |
+          mv "build/${{ env.APP_NAME }}.app" "build/${{ env.APP_LABEL }}.app"
+          cd build
+          macdeployqt "${{ env.APP_LABEL }}.app" -dmg -verbose=2
+          dmg=$(find . -maxdepth 1 -type f -name '*.dmg' -print -quit)
+          test -n "$dmg"
+          mv "$dmg" "../${{ env.APP_LABEL }}-${{ env.PACKAGE_VERSION }}-demo-macos.dmg"
+
+      - name: Upload demo installer artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.APP_NAME }}-artifacts-mac-demo
+          path: "${{ env.APP_LABEL }}-${{ env.PACKAGE_VERSION }}-demo-macos.dmg"
+          if-no-files-found: error
+
   build-mac-intel:
     runs-on: macos-15-intel
     environment: build
-    strategy:
-      matrix:
-        demo: [false, true]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -237,12 +240,6 @@ jobs:
 
       - name: Get latest tag version
         run: echo "PACKAGE_VERSION=$(git describe --tags --abbrev=0 || echo 0.0.0)" >> "$GITHUB_ENV"
-
-      - name: Apply patch
-        if: matrix.demo == true
-        run: |
-          git show --format= --binary origin/demo > demo.patch
-          git apply --3way demo.patch
 
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
@@ -258,46 +255,58 @@ jobs:
       - name: Deploy
         run: |
           mv "build/${{ env.APP_NAME }}.app" "build/${{ env.APP_LABEL }}.app"
-          macdeployqt "build/${{ env.APP_LABEL }}.app" -dmg -verbose=2
-
-      - run: mv "build/${{ env.APP_LABEL }}.dmg" "${{ env.APP_LABEL }}-${{ env.PACKAGE_VERSION }}${{ matrix.demo && '-demo-macos' || '' }}-intel.dmg"
+          cd build
+          macdeployqt "${{ env.APP_LABEL }}.app" -dmg -verbose=2
+          dmg=$(find . -maxdepth 1 -type f -name '*.dmg' -print -quit)
+          test -n "$dmg"
+          mv "$dmg" "../${{ env.APP_LABEL }}-${{ env.PACKAGE_VERSION }}-intel.dmg"
 
       - name: Set up Python for encrypted installer archive
-        if: matrix.demo == false
         uses: actions/setup-python@v6
         with:
           python-version: '3.x'
 
       - name: Encrypt installer for artifact transfer
-        if: matrix.demo == false
         env:
           ZIP_PASSWORD: ${{ secrets.ZIP_PASSWORD }}
         run: |
           python -m pip install pyzipper
           python .github/workflows/installer_archive.py protect "${{ env.APP_LABEL }}-${{ env.PACKAGE_VERSION }}-intel.dmg" installer-protected.zip
 
-      - name: Upload artifacts (demo)
-        if: matrix.demo == true
-        uses: actions/upload-artifact@v7
-        with:
-          name: ${{ env.APP_NAME }}-artifacts-mac-intel-demo
-          path: "*.dmg"
-          if-no-files-found: error
-
-      - name: Upload artifacts
-        if: matrix.demo == false
+      - name: Upload regular installer artifact
         uses: actions/upload-artifact@v7
         with:
           name: ${{ env.APP_NAME }}-artifacts-mac-intel
           path: installer-protected.zip
           if-no-files-found: error
 
+      - name: Apply demo patch
+        run: |
+          git show --format= --binary origin/demo > demo.patch
+          git apply --3way demo.patch
+
+      - name: Build demo incrementally
+        run: cmake --build build --parallel
+
+      - name: Deploy demo
+        run: |
+          mv "build/${{ env.APP_NAME }}.app" "build/${{ env.APP_LABEL }}.app"
+          cd build
+          macdeployqt "${{ env.APP_LABEL }}.app" -dmg -verbose=2
+          dmg=$(find . -maxdepth 1 -type f -name '*.dmg' -print -quit)
+          test -n "$dmg"
+          mv "$dmg" "../${{ env.APP_LABEL }}-${{ env.PACKAGE_VERSION }}-demo-macos-intel.dmg"
+
+      - name: Upload demo installer artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.APP_NAME }}-artifacts-mac-intel-demo
+          path: "${{ env.APP_LABEL }}-${{ env.PACKAGE_VERSION }}-demo-macos-intel.dmg"
+          if-no-files-found: error
+
   build-windows:
     runs-on: windows-latest
     environment: build
-    strategy:
-      matrix:
-        demo: [false, true]
     env:
       QT_DIR: ${{ github.workspace }}\Qt
 
@@ -312,12 +321,6 @@ jobs:
         run: |
           $tag = git describe --tags --abbrev=0
           echo "PACKAGE_VERSION=$tag" >> $env:GITHUB_ENV
-
-      - name: Apply patch
-        if: matrix.demo == true
-        run: |
-          git show --format= --binary origin/demo > demo.patch
-          git apply --3way demo.patch
 
       - name: Get installer source
         run: git checkout origin/win-installer -- ./win-installer.nsi
@@ -402,19 +405,12 @@ jobs:
           }
           makensis /DAPP_NAME="${{ env.APP_NAME }}" /DPACKAGE_VERSION="${{ env.PACKAGE_VERSION }}" win-installer.nsi
 
-      - name: Rename installer
-        if: matrix.demo == true
-        run: |
-          MOVE "${{ env.APP_NAME }}-${{ env.PACKAGE_VERSION }}.exe" "${{ env.APP_NAME }}-${{ env.PACKAGE_VERSION }}-demo.exe"
-
       - name: Set up Python for encrypted installer archive
-        if: matrix.demo == false
         uses: actions/setup-python@v6
         with:
           python-version: '3.x'
 
       - name: Encrypt installer for artifact transfer
-        if: matrix.demo == false
         shell: pwsh
         env:
           ZIP_PASSWORD: ${{ secrets.ZIP_PASSWORD }}
@@ -422,20 +418,40 @@ jobs:
           python -m pip install pyzipper
           python .github/workflows/installer_archive.py protect "${{ env.APP_NAME }}-${{ env.PACKAGE_VERSION }}.exe" installer-protected.zip
 
-      - name: Upload artifacts (demo)
-        if: matrix.demo == true
-        uses: actions/upload-artifact@v7
-        with:
-          name: ${{ env.APP_NAME }}-artifacts-win-demo
-          path: "*.exe"
-          if-no-files-found: error
-
-      - name: Upload artifacts
-        if: matrix.demo == false
+      - name: Upload regular installer artifact
         uses: actions/upload-artifact@v7
         with:
           name: ${{ env.APP_NAME }}-artifacts-win
           path: installer-protected.zip
+          if-no-files-found: error
+
+      - name: Apply demo patch
+        run: |
+          git show --format= --binary origin/demo > demo.patch
+          git apply --3way demo.patch
+
+      - name: Build demo incrementally
+        run: cmake --build build --parallel
+
+      - name: Update deployed demo executable
+        shell: pwsh
+        run: |
+          Copy-Item "build\${{ env.APP_NAME }}.exe" "deploy\${{ env.APP_NAME }}.exe" -Force
+          windeployqt.exe --verbose 1 "deploy\${{ env.APP_NAME }}.exe"
+
+      - name: Create demo NSIS installer
+        shell: powershell
+        run: makensis /DAPP_NAME="${{ env.APP_NAME }}" /DPACKAGE_VERSION="${{ env.PACKAGE_VERSION }}" win-installer.nsi
+
+      - name: Rename demo installer
+        run: |
+          MOVE "${{ env.APP_NAME }}-${{ env.PACKAGE_VERSION }}.exe" "${{ env.APP_NAME }}-${{ env.PACKAGE_VERSION }}-demo.exe"
+
+      - name: Upload demo installer artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.APP_NAME }}-artifacts-win-demo
+          path: "${{ env.APP_NAME }}-${{ env.PACKAGE_VERSION }}-demo.exe"
           if-no-files-found: error
 
   package-installers:
