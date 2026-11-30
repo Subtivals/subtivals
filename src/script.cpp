@@ -311,7 +311,31 @@ void Script::loadFromAss(QStringList content) {
         text = sp2nbsp(text);
 
         QList<SubtitleLine> lines;
+        bool italic = false;
         for (QString line : text.split(QRegularExpression("\\\\[nN]"))) {
+          // Each subtitle line is rendered in its own QTextDocument. Keep ASS
+          // italic state across line breaks, but scope the HTML tags to each
+          // rendered line so a tag opened on one line cannot affect another.
+          if (italic && !line.contains("<i>"))
+            line.prepend("<i>");
+
+          int tagPosition = 0;
+          while (true) {
+            int openTag = line.indexOf("<i>", tagPosition);
+            int closeTag = line.indexOf("</i>", tagPosition);
+            if (openTag < 0 && closeTag < 0)
+              break;
+            if (openTag >= 0 && (closeTag < 0 || openTag < closeTag)) {
+              italic = true;
+              tagPosition = openTag + 3;
+            } else {
+              italic = false;
+              tagPosition = closeTag + 4;
+            }
+          }
+          if (italic)
+            line.append("</i>");
+
           // Absolute positioning
           int x = -1;
           int y = -1;
