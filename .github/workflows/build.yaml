@@ -187,7 +187,7 @@ jobs:
           mv "$dmg" "../${{ env.APP_LABEL }}-${{ env.PACKAGE_VERSION }}.dmg"
 
       - name: Set up Python for encrypted installer archive
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.x'
 
@@ -262,7 +262,7 @@ jobs:
           mv "$dmg" "../${{ env.APP_LABEL }}-${{ env.PACKAGE_VERSION }}-intel.dmg"
 
       - name: Set up Python for encrypted installer archive
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.x'
 
@@ -406,7 +406,7 @@ jobs:
           makensis /DAPP_NAME="${{ env.APP_NAME }}" /DPACKAGE_VERSION="${{ env.PACKAGE_VERSION }}" win-installer.nsi
 
       - name: Set up Python for encrypted installer archive
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.x'
 
@@ -508,7 +508,7 @@ jobs:
           path: win-demo
 
       - name: Set up Python for installer archives
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.x'
 
@@ -551,7 +551,7 @@ jobs:
         run: ls -R artifacts
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             artifacts/**/*-demo*
