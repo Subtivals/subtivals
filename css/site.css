@@ -744,3 +744,230 @@ dialog.lightbox::backdrop { background: rgba(0,0,0,0.9); }
 /* --- Utility ---------------------------------------------- */
 .text-center { text-align: center; }
 .highlight { color: var(--c-primary); }
+
+/* --- Remote control & screens / Record & replay ----------- */
+#record {
+  background: #16171c;
+  color: var(--c-white);
+  padding: 6rem 0;
+}
+#record h2, #record h3 { color: var(--c-white); }
+#remote { padding: 6rem 0; }
+.section-header + .more-row { margin-top: 0; }
+
+.more-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-top: 5rem;
+}
+.more-row.reverse .more-visual { order: 2; }
+.more-text h3 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin: 0.6rem 0 1rem; }
+.more-text p { margin-bottom: 0.8rem; max-width: 480px; }
+#record .more-text p { color: rgba(255,255,255,0.75); }
+.more-text .lead { font-size: 1.15rem; }
+.badge-new {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--c-white);
+  background: var(--c-primary);
+  border-radius: 999px;
+  padding: 0.2rem 0.75rem;
+}
+.more-visual { display: flex; justify-content: center; }
+.more-photo {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 24px 50px rgba(0,0,0,0.35);
+}
+.photo-stack { position: relative; }
+
+/* Phone mockup floating over the photo */
+.phone-float {
+  position: absolute;
+  right: -28px;
+  bottom: -40px;
+  transform: scale(0.62);
+  transform-origin: bottom right;
+}
+
+/* QR card floating over the photo */
+.qr-card {
+  position: absolute;
+  right: -18px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.9rem 0.6rem 0.6rem;
+  background: var(--c-white);
+  color: var(--c-dark);
+  border-radius: 10px;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.4);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+.qr-card svg { display: block; }
+.more-row.reverse .phone-float { right: auto; left: -28px; transform-origin: bottom left; }
+
+/* Phone mockup */
+.phone {
+  width: 230px;
+  padding: 12px;
+  border-radius: 34px;
+  background: #0b0b0e;
+  border: 2px solid #3a3c46;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 80px rgba(151,98,194,0.18);
+}
+.phone-screen {
+  border-radius: 24px;
+  background: #000;
+  padding: 18px 16px 20px;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.phone-bar {
+  font-family: var(--font-head);
+  font-size: 0.65rem;
+  letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.55);
+}
+.live-dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #e5484d;
+  margin-right: 4px;
+  animation: live-pulse 1.6s ease-in-out infinite;
+}
+@keyframes live-pulse { 50% { opacity: 0.25; } }
+.phone-prev, .phone-next { color: rgba(255,255,255,0.3); font-size: 0.75rem; }
+.phone-current {
+  color: var(--c-white);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 14px 8px;
+  border: 1px solid var(--c-primary);
+  border-radius: 10px;
+  background: rgba(151,98,194,0.15);
+}
+.phone-controls {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+.phone-controls span {
+  display: grid;
+  place-items: center;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: #22232a;
+  color: var(--c-white);
+}
+.phone-controls span.main { width: 62px; height: 62px; background: var(--c-primary); font-size: 1.3rem; }
+
+/* Screens illustration */
+.screens-svg { width: 100%; max-width: 480px; height: auto; }
+
+/* Record flow */
+.rec-flow {
+  list-style: none;
+  display: grid;
+  gap: 0;
+  width: 100%;
+  max-width: 360px;
+  counter-reset: none;
+}
+.rec-flow li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-head);
+  font-weight: 700;
+  position: relative;
+  padding-bottom: 1.6rem;
+}
+.rec-flow li:last-child { padding-bottom: 0; }
+.rec-flow li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 27px;
+  top: 56px;
+  bottom: 4px;
+  width: 2px;
+  background: linear-gradient(var(--c-primary), rgba(151,98,194,0.2));
+}
+.rec-flow small {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.55);
+}
+.rec-icon {
+  flex: 0 0 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #22232a;
+  border: 1px solid #3a3c46;
+  font-size: 1.3rem;
+}
+.rec-icon.rec { color: #e5484d; border-color: #e5484d; }
+.rec-icon.rec i { animation: live-pulse 1.6s ease-in-out infinite; }
+.rec-icon.play { background: var(--c-primary); border-color: var(--c-primary); color: var(--c-white); }
+
+#record .more-row { margin-top: 0; }
+
+.rec-flow.horizontal {
+  max-width: none;
+  margin-top: 4rem;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+}
+.rec-flow.horizontal .rec-icon { flex: none; width: 56px; }
+.rec-flow.horizontal li {
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-bottom: 0;
+}
+.rec-flow.horizontal li:not(:last-child)::after {
+  left: calc(50% + 40px);
+  right: calc(-50% + 40px);
+  top: 27px;
+  bottom: auto;
+  width: auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--c-primary), rgba(151,98,194,0.25));
+}
+
+@media (max-width: 767px) {
+  #remote, #record { padding: 4rem 0; }
+  .phone-float { right: -8px; bottom: -30px; transform: scale(0.45); }
+  .qr-card { right: 8px; bottom: 12px; }
+  .more-row.reverse .phone-float { left: auto; right: -8px; transform-origin: bottom right; }
+  .rec-flow.horizontal { grid-template-columns: repeat(2, 1fr); row-gap: 2rem; }
+  .rec-flow.horizontal li:nth-child(2)::after { display: none; }
+  .more-row { grid-template-columns: 1fr; gap: 2rem; margin-top: 3.5rem; }
+  .more-row.reverse .more-visual { order: 0; }
+  .more-text { text-align: center; }
+  .more-text p { margin-left: auto; margin-right: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-dot, .rec-icon.rec i { animation: none; }
+}
