@@ -1,14 +1,6 @@
 /* site.js — Subtivals vanilla JS, no dependencies */
 'use strict';
 
-/* ---- Preloader -------------------------------------------- */
-window.addEventListener('load', () => {
-  const el = document.querySelector('.preloader');
-  if (!el) return;
-  el.classList.add('fade-out');
-  el.addEventListener('transitionend', () => el.remove(), { once: true });
-});
-
 /* ---- Init ------------------------------------------------- */
 document.addEventListener('DOMContentLoaded', () => {
   initNav();

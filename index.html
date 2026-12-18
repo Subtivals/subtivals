@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Subtivals is a live subtitle projection software trusted by 100+ film festivals, theaters, and opera houses worldwide. Project surtitles in real time with full automatic and manual control — supporting ASS, SRT, DCP formats.">
+  <title>Subtivals — Live Subtitle &amp; Surtitle Projection Software</title>
+  <meta name="description" content="Live subtitle and surtitle projection software used by 100+ film festivals, theaters and opera houses. Automatic or manual cueing, ASS/SRT/DCP support.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#2b2d35">
   <meta name="keywords" content="live subtitle projection, surtitling software, supertitles, soft-titling, film festival subtitles, opera surtitles, theater captioning, live captions, real-time subtitles, cinema subtitles">
   <meta name="author" content="Mathieu Leplatre">
   <meta property="og:title" content="Subtivals — Live Subtitle Projection for Film Festivals, Theaters &amp; Operas">
@@ -11,21 +14,26 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://subtivals.org/">
   <meta property="og:image" content="https://subtivals.org/img/screenshots/subtivals-insitu.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="968">
   <meta property="og:image:alt" content="Subtivals live subtitle projection at a cinema festival">
   <meta property="og:site_name" content="Subtivals">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Subtivals — Live Subtitle Projection for Film Festivals, Theaters &amp; Operas">
   <meta name="twitter:description" content="Live subtitle projection software trusted by 100+ film festivals, opera houses, and theaters worldwide. Real-time surtitling with automatic and manual control.">
   <meta name="twitter:image" content="https://subtivals.org/img/screenshots/subtivals-insitu.jpg">
+  <meta name="twitter:image:alt" content="Subtivals live subtitle projection at a cinema festival">
   <link rel="canonical" href="https://subtivals.org/">
-  <link rel="shortcut icon" href="ico/favicon.png">
-  <title>Subtivals — Live Subtitle Projection for Film Festivals, Theaters &amp; Operas</title>
+  <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
+  <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;800&family=Open+Sans:wght@300;400;700&display=swap" rel="stylesheet">
-  <link href="css/font-awesome.min.css" rel="stylesheet">
+  <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/bg-featuredapp1.jpg" as="image" fetchpriority="high">
   <link href="css/site.css" rel="stylesheet">
+  <link href="css/font-awesome.min.css" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -36,12 +44,25 @@
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
     "softwareVersion": "2.0.3",
-    "screenshot": "https://subtivals.org/img/screenshots/subtivals-insitu.jpg",
+    "screenshot": [
+      "https://subtivals.org/img/screenshots/subtivals-insitu.jpg",
+      "https://subtivals.org/img/screenshots/subtivals-2.0-dark-macos.png",
+      "https://subtivals.org/img/screenshots/subtivals-2.0-win10.png",
+      "https://subtivals.org/img/screenshots/subtivals-2.0-ubuntu.png"
+    ],
+    "image": "https://subtivals.org/img/subtivals-logo.png",
     "featureList": "Live subtitle projection, ASS/SRT/DCP/TXT format support, Automatic and manual cueing modes, Semi-automatic timecode-free mode, Multi-screen support, Keyboard shortcuts, International character sets",
+    "inLanguage": "en",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "downloadUrl": "https://subtivals.org/#download",
+    "softwareHelp": { "@type": "CreativeWork", "url": "https://github.com/Subtivals/subtivals/wiki/User-Manual" },
+    "sameAs": ["https://github.com/Subtivals/subtivals"],
     "author": {
       "@type": "Organization",
       "name": "Subtivals Contributors",
-      "url": "https://subtivals.org/"
+      "url": "https://subtivals.org/",
+      "logo": "https://subtivals.org/img/subtivals-logo.png",
+      "email": "contact@subtivals.org"
     },
     "offers": [
       {
@@ -49,6 +70,8 @@
         "name": "Mac / Windows Installer — Lifetime License",
         "price": "150",
         "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://payhip.com/b/cKeEM",
         "description": "One-time lifetime license. Unlimited computers, software updates, help and support."
       },
       {
@@ -56,6 +79,8 @@
         "name": "Ubuntu Linux",
         "price": "0",
         "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://github.com/Subtivals/subtivals/wiki/Installation",
         "description": "Free and open source under the GNU Public License."
       }
     ]
@@ -65,18 +90,11 @@
 
 <body>
 
-  <!-- Preloader -->
-  <div class="preloader" aria-hidden="true">
-    <div class="spinner">
-      <span></span><span></span><span></span>
-    </div>
-  </div>
-
   <!-- Navigation -->
   <header class="site-nav" role="banner">
     <div class="nav-inner">
       <a class="nav-brand" href="#hero">
-        <img src="img/subtivals-logo.png" alt="Subtivals logo" width="120" height="40">
+        <img src="img/subtivals-logo.png" alt="" width="40" height="40">
         Subtivals
       </a>
       <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
@@ -97,7 +115,7 @@
     <section id="hero" aria-label="Hero">
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="hero-content">
-        <h2>Professional surtitles for cinema, opera, and theater.</h2>
+        <p class="hero-tagline">Professional surtitles for cinema, opera, and theater.</p>
         <h1>Live subtitle projection made easy.</h1>
         <p>Subtivals is the trusted live subtitling software for film festivals,
            opera houses, and theaters. Project real-time surtitles automatically
@@ -164,7 +182,7 @@
       <div class="container">
         <div class="featured2-grid">
           <div class="featured2-img reveal">
-            <img src="img/text-preview.png" alt="Multilingual text preview" width="429" loading="lazy" decoding="async">
+            <img width="760" height="500" src="img/text-preview.png" alt="Multilingual text preview" loading="lazy" decoding="async">
             <p style="margin-top:0.8rem;font-size:0.9rem">
               <a href="https://github.com/Subtivals/subtivals/wiki" target="_blank">See the complete list of features</a>
             </p>
@@ -198,7 +216,7 @@
               <div class="quote-item active">
                 <blockquote>
                   <div class="quote-body">
-                    <img src="img/user-avatar1.jpg" alt="Camille" loading="lazy" decoding="async">
+                    <img width="128" height="128" src="img/user-avatar1.jpg" alt="Camille" loading="lazy" decoding="async">
                     <div>
                       <p>"Our association is focused on events for hearing impaired:
                          Subtivals is the best tool for accessibility!"</p>
@@ -214,7 +232,7 @@
               <div class="quote-item">
                 <blockquote>
                   <div class="quote-body">
-                    <img src="img/user-avatar2.jpg" alt="Francisco Baudet" loading="lazy" decoding="async">
+                    <img width="128" height="128" src="img/user-avatar2.jpg" alt="Francisco Baudet" loading="lazy" decoding="async">
                     <div>
                       <p>"Using Subtivals feels like driving a convertible Mustang!"</p>
                       <small>Francisco Baudet —
@@ -229,7 +247,7 @@
               <div class="quote-item">
                 <blockquote>
                   <div class="quote-body">
-                    <img src="img/user-avatar3.jpg" alt="Tom Lukaszewicz" loading="lazy" decoding="async">
+                    <img width="130" height="130" src="img/user-avatar3.jpg" alt="Tom Lukaszewicz" loading="lazy" decoding="async">
                     <div>
                       <p>"We are very happy to have found your software, last year we did
                          everything manually… that was a nightmare!"</p>
@@ -245,7 +263,7 @@
               <div class="quote-item">
                 <blockquote>
                   <div class="quote-body">
-                    <img src="img/user-avatar4.jpg" alt="Simona Marino" loading="lazy" decoding="async">
+                    <img width="130" height="130" src="img/user-avatar4.jpg" alt="Simona Marino" loading="lazy" decoding="async">
                     <div>
                       <p>"We've found it so much more practical than any other tool we had ever tried."</p>
                       <small>Simona Marino —
@@ -448,7 +466,7 @@
         </div>
 
         <div class="screencast reveal">
-          <video src="img/subtivals-2.0.0.webm" width="100%" preload="metadata" autoplay muted loop playsinline>
+          <video src="img/subtivals-2.0.0.webm" width="100%" title="Subtivals 2.0 screencast: loading and projecting subtitles" aria-label="Subtivals 2.0 screencast" preload="metadata" autoplay muted loop playsinline>
             <p>Your browser does not support the video element.</p>
           </video>
         </div>
@@ -457,22 +475,22 @@
           <div class="snap-track">
             <div class="snap-item">
               <a href="img/screenshots/subtivals-2.0-ubuntu.png" class="gallery-link">
-                <img loading="lazy" decoding="async" src="img/thumbs/subtivals-2.0-ubuntu.png" alt="Subtivals 2.0 — Ubuntu">
+                <img width="690" height="509" loading="lazy" decoding="async" src="img/thumbs/subtivals-2.0-ubuntu.png" alt="Subtivals 2.0 — Ubuntu">
               </a>
             </div>
             <div class="snap-item">
               <a href="img/screenshots/subtivals-2.0-dark-macos.png" class="gallery-link">
-                <img loading="lazy" decoding="async" src="img/thumbs/subtivals-2.0-dark-macos.png" alt="Subtivals 2.0 — Dark macOS">
+                <img width="500" height="369" loading="lazy" decoding="async" src="img/thumbs/subtivals-2.0-dark-macos.png" alt="Subtivals 2.0 — Dark macOS">
               </a>
             </div>
             <div class="snap-item">
               <a href="img/screenshots/subtivals-2.0-win10.png" class="gallery-link">
-                <img loading="lazy" decoding="async" src="img/thumbs/subtivals-2.0-win10.png" alt="Subtivals 2.0 — Windows 10">
+                <img width="500" height="370" loading="lazy" decoding="async" src="img/thumbs/subtivals-2.0-win10.png" alt="Subtivals 2.0 — Windows 10">
               </a>
             </div>
             <div class="snap-item">
               <a href="img/screenshots/subtivals-2.0-ubuntu-dark.png" class="gallery-link">
-                <img loading="lazy" decoding="async" src="img/thumbs/subtivals-2.0-ubuntu-dark.png" alt="Subtivals 2.0 — Dark Ubuntu">
+                <img width="667" height="495" loading="lazy" decoding="async" src="img/thumbs/subtivals-2.0-ubuntu-dark.png" alt="Subtivals 2.0 — Dark Ubuntu">
               </a>
             </div>
           </div>
@@ -494,59 +512,59 @@
                or supertitling — displays synchronized captions alongside or above the
                projected film, stage production, or live performance.</p>
           </div>
-          <img src="img/screenshots/subtivals-insitu.jpg" alt="Classic setup at a cinema festival" loading="lazy" decoding="async">
+          <img width="1200" height="968" src="img/screenshots/subtivals-insitu.jpg" alt="Classic setup at a cinema festival" loading="lazy" decoding="async">
         </div>
 
         <div class="snap-carousel" id="snap-insitu" data-gallery="insitu">
           <div class="snap-track">
             <div class="snap-item">
               <a href="img/screenshots/amphitheater.jpg" class="gallery-link">
-                <img loading="lazy" decoding="async" src="img/thumbs/amphitheater.jpg" alt="Amphitheater">
+                <img width="600" height="442" loading="lazy" decoding="async" src="img/thumbs/amphitheater.jpg" alt="Amphitheater">
               </a>
             </div>
             <div class="snap-item">
               <a href="img/screenshots/lejolimai-cinematheque2.jpg" class="gallery-link">
-                <img loading="lazy" decoding="async" src="img/thumbs/lejolimai-cinematheque2.jpg" alt="Cinémathèque de Toulouse">
+                <img width="340" height="253" loading="lazy" decoding="async" src="img/thumbs/lejolimai-cinematheque2.jpg" alt="Cinémathèque de Toulouse">
               </a>
             </div>
             <div class="snap-item">
               <a href="img/screenshots/susanne-3.jpg" class="gallery-link">
-                <img loading="lazy" decoding="async" src="img/thumbs/susanne-3.jpg" alt="Love &amp; Happiness, Zurich">
+                <img width="337" height="253" loading="lazy" decoding="async" src="img/thumbs/susanne-3.jpg" alt="Love &amp; Happiness, Zurich">
               </a>
             </div>
             <div class="snap-item">
               <a href="img/screenshots/ioannis-3.jpg" class="gallery-link">
-                <img loading="lazy" decoding="async" src="img/thumbs/ioannis-3.jpg" alt="Ioannis Soulos">
+                <img width="450" height="253" loading="lazy" decoding="async" src="img/thumbs/ioannis-3.jpg" alt="Ioannis Soulos">
               </a>
             </div>
             <div class="snap-item">
               <a href="img/screenshots/susanne-1.jpg" class="gallery-link">
-                <img loading="lazy" decoding="async" src="img/thumbs/susanne-1.jpg" alt="Love &amp; Happiness, Zurich">
+                <img width="720" height="479" loading="lazy" decoding="async" src="img/thumbs/susanne-1.jpg" alt="Love &amp; Happiness, Zurich">
               </a>
             </div>
             <div class="snap-item">
               <a href="img/screenshots/lejolimai-cinematheque.jpg" class="gallery-link">
-                <img loading="lazy" decoding="async" src="img/thumbs/lejolimai-cinematheque.jpg" alt="Cinémathèque de Toulouse">
+                <img width="340" height="253" loading="lazy" decoding="async" src="img/thumbs/lejolimai-cinematheque.jpg" alt="Cinémathèque de Toulouse">
               </a>
             </div>
             <div class="snap-item">
               <a href="img/screenshots/susanne-2.jpg" class="gallery-link">
-                <img loading="lazy" decoding="async" src="img/thumbs/susanne-2.jpg" alt="Love &amp; Happiness, Zurich">
+                <img width="720" height="480" loading="lazy" decoding="async" src="img/thumbs/susanne-2.jpg" alt="Love &amp; Happiness, Zurich">
               </a>
             </div>
             <div class="snap-item">
               <a href="img/screenshots/racti-dark-room.jpg" class="gallery-link">
-                <img loading="lazy" decoding="async" src="img/thumbs/racti-dark-room.jpg" alt="Racti Production">
+                <img width="340" height="255" loading="lazy" decoding="async" src="img/thumbs/racti-dark-room.jpg" alt="Racti Production">
               </a>
             </div>
             <div class="snap-item">
               <a href="img/screenshots/ioannis-1.jpg" class="gallery-link">
-                <img loading="lazy" decoding="async" src="img/thumbs/ioannis-1.jpg" alt="Ioannis Soulos">
+                <img width="391" height="253" loading="lazy" decoding="async" src="img/thumbs/ioannis-1.jpg" alt="Ioannis Soulos">
               </a>
             </div>
             <div class="snap-item">
               <a href="img/screenshots/ioannis-2.jpg" class="gallery-link">
-                <img loading="lazy" decoding="async" src="img/thumbs/ioannis-2.jpg" alt="Ioannis Soulos">
+                <img width="390" height="253" loading="lazy" decoding="async" src="img/thumbs/ioannis-2.jpg" alt="Ioannis Soulos">
               </a>
             </div>
           </div>
@@ -568,7 +586,7 @@
 
           <div class="plan reveal">
             <div class="plan-head">
-              <h2>Ubuntu Linux</h2>
+              <h3>Ubuntu Linux</h3>
               <div class="plan-price"><sup>$</sup>0<sub>/ Free</sub></div>
             </div>
             <ul class="plan-features">
@@ -583,7 +601,7 @@
 
           <div class="plan featured reveal">
             <div class="plan-head">
-              <h2>Mac OS X</h2>
+              <h3>macOS</h3>
               <div class="plan-price"><sup>€</sup>150<sub>/ Lifetime</sub></div>
             </div>
             <ul class="plan-features">
@@ -599,7 +617,7 @@
 
           <div class="plan featured reveal">
             <div class="plan-head">
-              <h2>Windows 10/11/12</h2>
+              <h3>Windows 10/11/12</h3>
               <div class="plan-price"><sup>€</sup>150<sub>/ Lifetime</sub></div>
             </div>
             <ul class="plan-features">
